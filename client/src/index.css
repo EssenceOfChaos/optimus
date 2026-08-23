@@ -1,0 +1,434 @@
+/* ---------------------------------------------------------
+   Design tokens
+   A trading-terminal aesthetic: near-black background, amber
+   as the working accent (quotes, primary actions), green/red
+   reserved strictly for gain/loss so they stay meaningful.
+--------------------------------------------------------- */
+:root {
+  --primary: #FB7185;
+  --primary-darker: #C85A6A;
+  --primary-lighter: #FB8D9D;
+  --secondary: #C084FC;
+  --bg: #0a0908;
+  --bg-raised: #131210;
+  --panel: #17150f;
+  --panel-border: #322c1f;
+  --amber: #ffb000;
+  --amber-dim: #a87400;
+  --amber-glow: rgba(255, 176, 0, 0.15);
+  --text: #ece7db;
+  --text-muted: #8c8574;
+  --text-faint: #55503f;
+  --green: #35d17a;
+  --vibrant-mint: #6effb0;
+  --red: #ff5c5c;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --radius: 3px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 50% 0%, #1a1712 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--amber);
+}
+
+button {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--primary-darker);
+  color: #000;
+}
+
+/* ---------------------------------------------------------
+   Layout
+--------------------------------------------------------- */
+.app-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 80px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.topbar__brand-mark {
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.topbar__brand-sub {
+  color: var(--text-faint);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.topbar__clock {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ---------------------------------------------------------
+   Typographic helpers
+--------------------------------------------------------- */
+.eyebrow {
+  color: var(--amber-dim);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin: 0 0 8px;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h1 {
+  font-size: 22px;
+}
+
+h2 {
+  font-size: 16px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.mono-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------
+   Panels / cards
+--------------------------------------------------------- */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.panel + .panel {
+  margin-top: 20px;
+}
+
+.panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+/* ---------------------------------------------------------
+   Buttons / inputs
+--------------------------------------------------------- */
+.btn {
+  font-family: inherit;
+  background: transparent;
+  color: var(--amber);
+  border: 1px solid var(--amber-dim);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover {
+  background: var(--amber-glow);
+  box-shadow: 0 0 0 1px var(--amber-dim);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn--solid {
+  background: var(--primary);
+  color: #100c00;
+  font-weight: 700;
+  border-color: var(--primary-darker);
+}
+
+.btn--solid:hover {
+  background: var(--primary-lighter);
+  box-shadow: none;
+}
+
+.btn--ghost {
+  border-color: transparent;
+  color: var(--text-muted);
+}
+
+.btn--ghost:hover {
+  color: var(--red);
+  background: transparent;
+  box-shadow: none;
+}
+
+.btn--danger {
+  color: var(--red);
+  border-color: #5c2323;
+}
+
+.btn--danger:hover {
+  background: rgba(255, 92, 92, 0.1);
+  box-shadow: 0 0 0 1px #5c2323;
+}
+
+input,
+select {
+  font-family: inherit;
+  background: var(--bg-raised);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--primary-darker);
+  outline-offset: 1px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+/* ---------------------------------------------------------
+   Table
+--------------------------------------------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  padding: 0 10px 8px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+td {
+  padding: 10px;
+  border-bottom: 1px solid #201d15;
+  font-size: 13px;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+.ticker-cell {
+  color: var(--amber);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.gain {
+  color: var(--green);
+}
+
+.loss {
+  color: var(--red);
+}
+
+/* ---------------------------------------------------------
+   Signature element: segmented probability meter
+   A horizontal strip of ticks that fills like an old
+   terminal gauge, split at the target price.
+--------------------------------------------------------- */
+.prob-meter {
+  display: flex;
+  gap: 2px;
+  height: 18px;
+  margin: 14px 0 6px;
+}
+
+.prob-meter__tick {
+  flex: 1;
+  background: #241f14;
+  border-radius: 1px;
+}
+
+.prob-meter__tick--above {
+  background: var(--green);
+}
+
+.prob-meter__labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.prob-meter__labels .below {
+  color: var(--red);
+}
+
+.prob-meter__labels .above {
+  color: var(--green);
+}
+
+/* ---------------------------------------------------------
+   Misc
+--------------------------------------------------------- */
+.empty-state {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 40px 20px;
+  border: 1px dashed var(--panel-border);
+  border-radius: var(--radius);
+}
+
+.error-banner {
+  color: var(--red);
+  background: rgba(255, 92, 92, 0.08);
+  border: 1px solid #5c2323;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.portfolio-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.portfolio-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--bg-raised);
+  text-decoration: none;
+  color: var(--text);
+  border: 1px solid var(--panel-border);
+}
+
+.portfolio-list a:hover {
+  border-color: var(--amber-dim);
+}
+
+.portfolio-list .name {
+  font-weight: 600;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.back-link:hover {
+  color: var(--amber);
+}
+
+/* ---------------------------------------------------------
+   Ticker lookup quote card
+--------------------------------------------------------- */
+.quote-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--bg-raised);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+}
+
+.quote-card__logo {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  object-fit: contain;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.quote-card__name {
+  font-weight: 600;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.quote-card__price {
+  color: var(--amber);
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 2px;
+}
