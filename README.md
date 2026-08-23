@@ -1,5 +1,3 @@
-[![License: CC BY 4.0](https://shields.io)](https://creativecommons.org)
-
 # Optimus
 
 A terminal for options probability and portfolio tracking. Calculates the odds
